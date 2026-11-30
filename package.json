@@ -1,0 +1,13 @@
+{
+  "name": "calculadora-apuestas",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Calculadora de parley y apuestas para América Latina (sitio estático)",
+  "scripts": {
+    "build": "node build/build.js",
+    "test": "node tests/engine.test.js && node tests/ui.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
