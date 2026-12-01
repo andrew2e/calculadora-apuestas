@@ -127,3 +127,30 @@ footer nav a:hover{text-decoration:underline}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
+
+/* v2.1: móvil, comparar, convertidor */
+.gocalc{display:none;margin-top:14px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:12px 18px;min-height:44px;line-height:20px;text-align:center}
+.readmore{display:none;font:inherit;font-weight:700;color:var(--accent);background:none;border:0;padding:6px 0;cursor:pointer}
+.ticket dt small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0}
+.ticket .big .l small{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px;margin-top:2px}
+.cmp .tablewrap table{min-width:560px}
+.cmp td,.cmp th{white-space:nowrap}
+.cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}
+.scrollhint{position:relative}
+.cv-err{margin:10px 0 0;color:var(--lose);font-weight:700;font-size:14px}
+@media (max-width:900px){
+  .gocalc{display:block;width:100%}
+  .intro p:nth-of-type(n+2){display:none}
+  .intro.open p{display:block}
+  .readmore{display:inline-block}
+}
+@media (max-width:480px){
+  .ticket .big .v{font-size:30px;word-break:break-word}
+  .ticket dd{font-size:14px;white-space:nowrap}
+  .ticket dt{min-width:0}
+  .ticket dl{padding:8px 14px}
+  .ticket .big,.ticket .msg,.ticket .rg,.ticket .tools,.ticket .break{padding-left:14px;padding-right:14px}
+  .cmp td,.cmp th{font-size:12px;padding:5px 4px}
+  .scrollhint::after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;background:linear-gradient(to left,var(--paper),transparent);pointer-events:none}
+  .seg button{flex:1 1 auto}
+}

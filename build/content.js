@@ -30,28 +30,30 @@ const AYUDA = `
 <h2>Calcular un parley</h2>
 <ol>
 <li>Elige Parley arriba del formulario. Es la opción por defecto.</li>
-<li>Pon cuántos logros tiene tu ticket, de 2 a 15.</li>
+<li>Pon cuántas selecciones (logros) tiene tu ticket, de 2 a 15.</li>
 <li>Escribe el monto. Es lo que pones en el ticket.</li>
 <li>Escribe cada logro en el formato que uses: -150 y +130 en americano, 1.67 y 2.30 en decimal. Al lado aparece la conversión.</li>
 <li>Deja cada logro en Ganó para ver cuánto pagaría el ticket completo. Para simular un resultado real, marca los que perdieron o quedaron en empate.</li>
-<li>Pulsa Calcular. El ticket de la derecha muestra el logro combinado, el premio y la ganancia neta.</li>
+<li>Pulsa Calcular. El ticket muestra el logro combinado (el producto de todos los logros), el premio (lo que cobras, con tu monto incluido) y la ganancia neta (premio menos monto).</li>
 </ol>
 <h2>Calcular una directa</h2>
 <p>Elige Directa. Con un logro ves el premio de esa apuesta. Si pones varios logros, cada uno es una directa aparte con el mismo monto y abajo ves la suma. Sirve para comparar un grupo de directas con el parley que armarías con los mismos logros.</p>
 <h2>Calcular un sistema</h2>
-<p>Elige Sistema y después el tipo. Sistema k de n te deja elegir cuántos logros van en cada parley (k) y cuántos logros tienes (n); los sistemas con nombre (Trixie, Patente, Yankee, Canadiense, Heinz, Super Heinz, Goliat) fijan el número de logros. En Ajustes puedes decir si el monto es por cada apuesta del sistema o un total que se reparte.</p>
+<p>Elige Sistema y después el tipo. Sistema k de n te deja elegir cuántas selecciones van en cada parley (k) y cuántas tienes (n); los sistemas con nombre (Trixie, Patente, Yankee, Canadiense, Heinz, Super Heinz, Goliat) fijan el número de selecciones. En el paso 2, Logros y monto, aparece el campo "El monto es": por cada apuesta del sistema, o un total que se reparte entre ellas. Con "Total, repartido (redondeo abajo)" cada apuesta se redondea hacia abajo al centavo y el total real puede quedar un poco por debajo del que escribiste. Con "Total, repartido exacto" el motor usa el valor exacto con decimales internos y el ticket muestra el monto por apuesta con cuatro decimales; las líneas del desglose se redondean por separado, y si su suma no coincide con el premio por un centavo, el ticket lo muestra como ajuste de redondeo.</p>
+<p>En un sistema no se muestra el logro combinado: ese número es el producto de todos los logros y solo tiene sentido en un parley completo. El premio de un sistema sale de sumar cada parley parcial.</p>
 <h2>Comparar</h2>
-<p>Con los mismos logros y resultados, el botón Comparar muestra cuánto pagaría cada tipo de apuesta disponible: el parley completo, los sistemas k de n y los sistemas con nombre. La fila en verde es la de mayor ganancia neta con esos resultados. No es una recomendación: cambia los resultados y cambia la fila.</p>
+<p>Con los mismos logros y resultados, el botón Comparar muestra cuánto pagaría cada tipo de apuesta disponible: el parley completo, los sistemas k de n y los sistemas con nombre. Puedes comparar de dos formas: con el mismo monto por apuesta (cada tipo arriesga más cuantas más apuestas tenga) o con el mismo monto total (lo que pusiste en el ticket se reparte exacto entre las apuestas de cada tipo). La fila en verde es la de mayor ganancia neta con esos resultados; mira siempre la columna de monto total antes de decidir. No es una recomendación: cambia los resultados y cambia la fila. La comparación no incluye bonos.</p>
 <h2>Formato de logro y moneda</h2>
 <p>Arriba a la derecha eliges el formato del logro (americano, decimal o fracción) y la moneda. Si cambias el formato con logros ya escritos, se convierten solos. La moneda solo cambia el símbolo y los separadores: la calculadora no convierte entre monedas. Las dos cosas quedan guardadas en tu dispositivo.</p>
 <h2>Bono por número de logros</h2>
-<p>En Ajustes, elige la casa cuyo bono quieres aplicar o escribe tu propia tabla. El bono es un porcentaje extra sobre la ganancia neta de un parley ganador y crece con la cantidad de logros. Cada plantilla trae el logro mínimo por selección que exige la casa; si un logro está por debajo, no hay bono y la calculadora lo avisa. Las tablas vienen de las páginas públicas de los operadores y pueden cambiar; la cifra que manda es la de tu casa.</p>
+<p>En Ajustes, elige la casa cuyo bono quieres aplicar o escribe tu propia tabla. El bono es un porcentaje extra sobre la ganancia neta de un parley ganador y crece con la cantidad de logros. Cada plantilla muestra su tabla de porcentajes, el logro mínimo por selección, el tope si lo hay (en la moneda del operador, que no cambia con la moneda que elijas aquí), la fuente y la fecha en que se consultó. Si un logro está por debajo del mínimo, no hay bono y la calculadora lo avisa. Las tablas vienen de las páginas públicas de los operadores y pueden cambiar; la cifra que manda es la de tu casa.</p>
+<p>Cómo se redondea: el premio sin bono y la ganancia neta se redondean a dos decimales. El bono se calcula sobre esa ganancia neta ya redondeada y se redondea aparte. El premio final es la suma de los dos números que ves. El redondeo es el mismo en todo el sitio: a dos decimales, y cuando el tercer decimal es exactamente 5 se redondea al par (26.505 queda en 26.50 y 26.515 en 26.52), que es como redondean los sistemas de las casas.</p>
 <h2>Empates y partidos suspendidos</h2>
 <p>Marca el logro como Empate / no acción. Sale del cálculo y el parley se paga con los que quedan, que es lo que hacen las casas de la región. Un parley de dos con un empate se convierte en directa; un sistema recalcula cada parley parcial.</p>
 <h2>Lo que la calculadora no hace</h2>
 <p>No tiene cuotas en vivo ni te dice qué apostar. No aplica topes de ganancia por ticket ni reglas particulares de cada casa (mínimos, máximos, mercados excluidos del bono). El resultado es orientativo: el premio final lo fija tu casa con sus reglas.</p>
 <h2>Compartir y guardar</h2>
-<p>Copiar ticket pone el resumen en el portapapeles para pegarlo en WhatsApp o donde quieras. Compartir abre el menú de tu teléfono. Si usas una calculadora rápida (por ejemplo, Parley de 5 logros) puedes añadirla a la pantalla de inicio del teléfono desde el menú del navegador y queda como una app.</p>`;
+<p>Copiar ticket pone el resumen en el portapapeles para pegarlo en WhatsApp o donde quieras. Compartir abre el menú de tu teléfono; si tu navegador no tiene ese menú, copia el ticket y te lo dice. Si usas una calculadora rápida (por ejemplo, Parley de 5 logros) puedes añadirla a la pantalla de inicio del teléfono desde el menú del navegador y queda como una app.</p>`;
 
 const FINANCIA = `
 <p>Este sitio es gratis y lo va a seguir siendo. Se mantiene con la publicidad que ves en la página: anuncios servidos por una red publicitaria, marcados como tales y separados de la calculadora.</p>

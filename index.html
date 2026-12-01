@@ -12,7 +12,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap">
-<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/styles.css?v=2.1.1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de parley: calcula cuánto paga tu ticket","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"inLanguage":"es"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula un parley?","acceptedAnswer":{"@type":"Answer","text":"Se convierten los logros a decimal y se multiplican entre sí. Ese número, multiplicado por el monto, es el premio. Por ejemplo, +115, -125 y +130 son 2.15, 1.80 y 2.30; el producto es 8.901, así que 100 dólares pagan 890.10 de premio y 790.10 de ganancia neta."}},{"@type":"Question","name":"¿Qué pasa si un logro del parley queda en empate?","acceptedAnswer":{"@type":"Answer","text":"En las casas de Venezuela y de la mayoría de América Latina el logro empatado sale del ticket y el parley sigue con los demás. Un parley de dos con un empate pasa a ser una directa. En la calculadora marca ese logro como Empate / no acción."}},{"@type":"Question","name":"¿Cuántos logros puedo meter en un parley?","acceptedAnswer":{"@type":"Answer","text":"Depende de la casa: las taquillas clásicas aceptan entre 2 y 6 u 8, y las plataformas nuevas hasta 15 o 20. La calculadora admite de 2 a 15."}},{"@type":"Question","name":"¿Esta calculadora me dice qué apostar?","acceptedAnswer":{"@type":"Answer","text":"No. Solo calcula cuánto pagaría una jugada. No tiene cuotas en vivo, no recomienda apuestas y no promete ganancias."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"./"}]}</script>
@@ -30,7 +30,8 @@
   <header class="top" id="inicio">
     
     <div class="tag">Béisbol · Fútbol · Básquet · NFL · Hockey · Tenis</div>
-    <div class="titles"><h1>Calculadora de <span>Parley</span></h1><span class="version">versión 2.0</span></div>
+    <div class="titles"><h1>Calculadora de <span>Parley</span></h1><span class="version">versión 2.1.1</span></div>
+    <a class="gocalc" href="#calculadora">Ir a calcular</a>
     <div class="intro-row">
       <div class="intro"><p>Escribe los logros de tu ticket, marca cuáles ganaron y pulsa Calcular. La calculadora te dice cuántas apuestas forman tu jugada, cuánto pones en total, cuánto cobras si acierta y cuál es tu ganancia neta. Funciona con directas, parleys de 2 a 15 logros y sistemas, que son los tipos de apuesta que usan las casas de América Latina.</p>
 <p>Los logros se aceptan en formato americano (-150, +130), decimal (1.67, 2.30) o fracción (2/3, 13/10). Puedes cambiar el formato arriba y la calculadora convierte lo que ya escribiste. La moneda por defecto es el dólar; cámbiala si apuestas en bolívares, pesos o soles. Los ajustes se guardan en tu teléfono para la próxima vez.</p>
@@ -39,7 +40,7 @@
     </div>
   </header>
   
-<div class="grid">
+<div class="grid" id="calculadora">
   <div>
     <section class="card">
       <h2><span class="n">1</span> Tipo de apuesta</h2>
@@ -80,7 +81,12 @@
     </details>
     <details id="cmpbox" hidden>
       <summary id="comparar">Comparar tipos de apuesta</summary>
-      <div class="inner cmp"><p style="margin:0;color:var(--muted);font-size:13px">Con los mismos logros y resultados, así pagaría cada tipo de apuesta con el mismo monto por apuesta y sin bono.</p><div class="tablewrap"><table id="cmptable"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Monto total</th><th>Premio</th><th>Ganancia</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="inner cmp">
+        <div class="field"><label>Comparar con</label><div class="seg" id="cmp_basis"><button type="button" data-v="unit" aria-pressed="true">Mismo monto por apuesta</button><button type="button" data-v="total" aria-pressed="false">Mismo monto total</button></div></div>
+        <p id="cmp_note" style="margin:0;color:var(--muted);font-size:13px"></p>
+        <div class="tablewrap scrollhint"><table id="cmptable"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Por apuesta</th><th>Monto total</th><th>Premio</th><th>Ganancia neta</th></tr></thead><tbody></tbody></table></div>
+        <p style="margin:0;color:var(--muted);font-size:12px">La fila en verde es la de mayor ganancia neta con estos resultados; mira también cuánto arriesga. En pantallas pequeñas la tabla se desliza hacia los lados.</p>
+      </div>
     </details>
   </div>
   <aside>
@@ -90,11 +96,12 @@
         <dt>Apuestas</dt><dd id="t_bets">—</dd>
         <dt>Monto por apuesta</dt><dd id="t_unit">—</dd>
         <dt>Monto total</dt><dd id="t_stake">—</dd>
-        <div style="display:contents" id="t_odds_row" hidden><dt>Logro combinado</dt><dd id="t_odds">—</dd></div>
-        <div style="display:contents" id="t_bonus_row" hidden><dt>Bono por logros</dt><dd id="t_bonus">—</dd></div>
-        <dt>Premio</dt><dd id="t_ret">—</dd>
+        <div style="display:contents" id="t_odds_row" hidden><dt>Logro combinado <small>producto de los logros</small></dt><dd id="t_odds">—</dd></div>
+        <div style="display:contents" id="t_base_row" hidden><dt>Premio sin bono</dt><dd id="t_base">—</dd></div>
+        <div style="display:contents" id="t_bonus_row" hidden><dt id="t_bonus_label">Bono por logros</dt><dd id="t_bonus">—</dd></div>
+        <dt>Premio <small>lo que cobras, con tu monto incluido</small></dt><dd id="t_ret">—</dd>
       </dl>
-      <div class="big"><div class="l">Ganancia neta</div><div class="v" id="t_profit">—</div></div>
+      <div class="big"><div class="l">Ganancia neta <small>premio menos monto total</small></div><div class="v" id="t_profit">—</div></div>
       <div class="break" id="t_break"></div>
       <div class="msg" id="t_msg">Pulsa Calcular para ver el premio.</div>
       <div class="rg">Apuesta solo lo que puedes perder. 18+</div>
@@ -111,11 +118,14 @@
   <footer>
   <nav aria-label="Pie de página"><a href="./">Inicio</a><a href="./#rapidas">Calculadoras rápidas</a><a href="./glosario/">Glosario</a><a href="./ayuda/">Ayuda</a><a href="./como-se-financia/">Cómo se financia</a><a href="./juego-responsable/">Juego responsable</a><a href="./privacidad/">Privacidad</a><a href="./terminos/">Términos</a><a href="./contacto/">Contacto</a></nav>
   <div><span class="chip18">18+</span> Apuesta solo lo que puedes perder. Esta herramienta es informativa; el premio final depende de las reglas de cada casa. 18+</div>
-  <div>© 2026 Calculadora de Parley · versión 2.0 · Motor de cálculo verificado contra reglas publicadas de operadores y contra la referencia británica (188 casos en v1.0).</div>
+  <div>© 2026 Calculadora de Parley · versión 2.1.1 · Motor de cálculo verificado contra reglas publicadas de operadores y contra la referencia británica (188 casos en v1.0).</div>
 </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="./assets/engine.js"></script>
-<script>window.CALC_PRESET={"mode":"parley","n":3};</script><script src="./assets/app.js"></script>
+<script>window.CALC_PRESET={"mode":"parley","n":3};</script>
+<script src="./assets/prefs.js?v=2.1.1"></script>
+<script src="./assets/engine.js?v=2.1.1"></script>
+<script src="./assets/app.js?v=2.1.1"></script>
+
 </body>
 </html>

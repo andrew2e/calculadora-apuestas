@@ -5,7 +5,7 @@ module.exports = {
   site: {
     brand: "Calculadora de Parley",
     brandHtml: 'Calculadora de <span>Parley</span>',
-    version: "2.0",
+    version: "2.1.1",
     tagline: "Béisbol · Fútbol · Básquet · NFL · Hockey · Tenis",
     rg: "Apuesta solo lo que puedes perder. Esta herramienta es informativa; el premio final depende de las reglas de cada casa. 18+",
   },
@@ -63,7 +63,7 @@ module.exports = {
     { slug:"goliat", kind:"calc", crumb:"Goliat", title:"Calculadora de Goliat", desc:"Calcula un Goliat: 8 logros, 247 apuestas.", h1:"<span>Goliat</span>", preset:{mode:"sistema",sys:"GTH",n:8},
       intro:`<p>Ocho logros en 247 apuestas: todos los parleys posibles de dos a ocho. Es el sistema más grande que ofrecen las casas de la región. Con un dólar por apuesta cuesta 247; con monto total repartido, la calculadora divide y redondea como lo haría la casa.</p>` },
     { slug:"convertidor-de-logros", kind:"converter", crumb:"Convertidor de logros", title:"Convertidor de logros: americano, decimal, fracción y probabilidad", desc:"Convierte logros americanos a cuota decimal y fracción, y ve la probabilidad implícita de cada uno.", h1:"Convertidor de <span>logros</span>",
-      intro:`<p>Escribe un logro en cualquier formato y ve los otros dos más la probabilidad implícita, que es lo que la casa dice que cree sobre ese resultado. Un -150 es 1.67 en decimal, 2/3 en fracción y un 60 % de probabilidad implícita. Un +150 es 2.50, 3/2 y 40 %.</p><p>La suma de las probabilidades implícitas de todos los resultados de un partido pasa del 100 %; ese exceso es el margen de la casa.</p>` },
+      intro:`<p>Escribe un logro (cuota) en cualquier formato y ve los otros dos más la probabilidad implícita, que es lo que la casa dice que cree sobre ese resultado. Un -150 es 1.67 en decimal, 2/3 en fracción y un 60 % de probabilidad implícita. Un +150 es 2.50, 3/2 y 40 %.</p><p>La suma de las probabilidades implícitas de todos los resultados de un partido pasa del 100 %; ese exceso es el margen de la casa.</p>` },
     { slug:"glosario", kind:"content", crumb:"Glosario", title:"Glosario de apuestas: logro, parley, sistema y más", desc:"Qué significa cada palabra del ticket: logro, parley, directa, sistema, macho, hembra, alta y baja, run line, empate, premio.", h1:"<span>Glosario</span> de apuestas", body:"GLOSARIO" },
     { slug:"ayuda", kind:"content", crumb:"Ayuda", title:"Ayuda: cómo usar la calculadora de parley", desc:"Paso a paso para calcular un parley, una directa o un sistema, cambiar el formato de logro, la moneda y activar el bono por número de logros.", h1:"<span>Ayuda</span>", body:"AYUDA" },
     { slug:"como-se-financia", kind:"content", crumb:"Cómo se financia", title:"Cómo se financia este sitio", desc:"Este sitio es gratis y se mantiene con publicidad. No cobra comisión de ninguna casa de apuestas ni recomienda dónde apostar.", h1:"Cómo se <span>financia</span> este sitio", body:"FINANCIA" },

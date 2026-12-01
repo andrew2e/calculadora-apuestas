@@ -34,7 +34,7 @@ function footer(base) {
 }
 
 const CALC = `
-<div class="grid">
+<div class="grid" id="calculadora">
   <div>
     <section class="card">
       <h2><span class="n">1</span> Tipo de apuesta</h2>
@@ -75,7 +75,12 @@ const CALC = `
     </details>
     <details id="cmpbox" hidden>
       <summary id="comparar">Comparar tipos de apuesta</summary>
-      <div class="inner cmp"><p style="margin:0;color:var(--muted);font-size:13px">Con los mismos logros y resultados, así pagaría cada tipo de apuesta con el mismo monto por apuesta y sin bono.</p><div class="tablewrap"><table id="cmptable"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Monto total</th><th>Premio</th><th>Ganancia</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="inner cmp">
+        <div class="field"><label>Comparar con</label><div class="seg" id="cmp_basis"><button type="button" data-v="unit" aria-pressed="true">Mismo monto por apuesta</button><button type="button" data-v="total" aria-pressed="false">Mismo monto total</button></div></div>
+        <p id="cmp_note" style="margin:0;color:var(--muted);font-size:13px"></p>
+        <div class="tablewrap scrollhint"><table id="cmptable"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Por apuesta</th><th>Monto total</th><th>Premio</th><th>Ganancia neta</th></tr></thead><tbody></tbody></table></div>
+        <p style="margin:0;color:var(--muted);font-size:12px">La fila en verde es la de mayor ganancia neta con estos resultados; mira también cuánto arriesga. En pantallas pequeñas la tabla se desliza hacia los lados.</p>
+      </div>
     </details>
   </div>
   <aside>
@@ -85,11 +90,12 @@ const CALC = `
         <dt>Apuestas</dt><dd id="t_bets">—</dd>
         <dt>Monto por apuesta</dt><dd id="t_unit">—</dd>
         <dt>Monto total</dt><dd id="t_stake">—</dd>
-        <div style="display:contents" id="t_odds_row" hidden><dt>Logro combinado</dt><dd id="t_odds">—</dd></div>
-        <div style="display:contents" id="t_bonus_row" hidden><dt>Bono por logros</dt><dd id="t_bonus">—</dd></div>
-        <dt>Premio</dt><dd id="t_ret">—</dd>
+        <div style="display:contents" id="t_odds_row" hidden><dt>Logro combinado <small>producto de los logros</small></dt><dd id="t_odds">—</dd></div>
+        <div style="display:contents" id="t_base_row" hidden><dt>Premio sin bono</dt><dd id="t_base">—</dd></div>
+        <div style="display:contents" id="t_bonus_row" hidden><dt id="t_bonus_label">Bono por logros</dt><dd id="t_bonus">—</dd></div>
+        <dt>Premio <small>lo que cobras, con tu monto incluido</small></dt><dd id="t_ret">—</dd>
       </dl>
-      <div class="big"><div class="l">Ganancia neta</div><div class="v" id="t_profit">—</div></div>
+      <div class="big"><div class="l">Ganancia neta <small>premio menos monto total</small></div><div class="v" id="t_profit">—</div></div>
       <div class="break" id="t_break"></div>
       <div class="msg" id="t_msg">Pulsa Calcular para ver el premio.</div>
       <div class="rg">Apuesta solo lo que puedes perder. 18+</div>
@@ -102,8 +108,9 @@ const CONVERTER = `
 <section class="card" style="margin-top:28px">
   <h2>Convertidor</h2>
   <div class="row">
-    <div class="field"><label for="cv_in">Logro o cuota</label><input type="text" id="cv_in" inputmode="decimal" placeholder="-150, 2.50 o 3/2" value="-150"><small>Acepta americano con signo, decimal o fracción</small></div>
+    <div class="field"><label for="cv_in">Logro o cuota</label><input type="text" id="cv_in" inputmode="decimal" placeholder="-150, 2.50 o 3/2" value="-150"><small>Acepta americano con signo (-150, +150), decimal con punto o coma (2.50, 2,50) y fracción (3/2)</small></div>
   </div>
+  <p class="cv-err" id="cv_err" role="alert" hidden></p>
   <div class="conv-box">
     <div><label>Americano</label><output id="cv_a">—</output></div>
     <div><label>Decimal</label><output id="cv_d">—</output></div>
@@ -111,13 +118,7 @@ const CONVERTER = `
     <div><label>Probabilidad implícita</label><output id="cv_p">—</output></div>
     <div><label>100 pagan</label><output id="cv_r">—</output></div>
   </div>
-</section>
-<script>
-(function(){const E=window.BetEngine,$=id=>document.getElementById(id);
-function parse(raw){const s=String(raw).trim().replace(",",".");if(!s)throw 0;if(/^[+-]/.test(s)){const a=parseFloat(s);if(!(Math.abs(a)>=100))throw 0;return a>0?1+a/100:1+100/Math.abs(a);}return E.parseOdds(s);}
-function go(){try{const d=parse($("cv_in").value);$("cv_a").textContent=E.toAmerican(d);$("cv_d").textContent=d.toFixed(2);$("cv_f").textContent=E.toFraction(d);$("cv_p").textContent=(100/d).toFixed(1)+" %";$("cv_r").textContent=(100*d).toFixed(2);}catch(e){for(const k of["cv_a","cv_d","cv_f","cv_p","cv_r"])$(k).textContent="—";}}
-$("cv_in").addEventListener("input",go);go();})();
-</script>`;
+</section>`;
 
 function faqHtml(faq) {
   if (!faq) return "";
@@ -149,7 +150,7 @@ ${url ? `<link rel="canonical" href="${url}">` : ""}
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap">
-<link rel="stylesheet" href="${base}assets/styles.css">
+<link rel="stylesheet" href="${base}assets/styles.css?v=${site.version}">
 ${isCalc || p.kind === "converter" ? `<script type="application/ld+json">${appSchema}</script>` : ""}
 ${faqSchema(p.faq)}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: url ? SITE_URL + "/" : "./" }].concat(p.slug ? [{ "@type": "ListItem", position: 2, name: p.crumb, item: url || p.slugHref }] : []) })}</script>
@@ -161,6 +162,7 @@ ${nav(base, p)}
     ${p.slug ? `<div class="crumbs"><a href="${base}">Inicio</a> › ${esc(p.crumb)}</div>` : ""}
     <div class="tag">${site.tagline}</div>
     <div class="titles"><h1>${p.h1}</h1><span class="version">versión ${site.version}</span></div>
+    ${isCalc ? '<a class="gocalc" href="#calculadora">Ir a calcular</a>' : ""}
     <div class="intro-row">
       <div class="intro">${p.intro || ""}</div>
       <aside class="ad-slot" aria-label="Espacio publicitario"><div><b>Publicidad</b>Espacio reservado · 300 × 250</div></aside>
@@ -176,8 +178,11 @@ ${nav(base, p)}
   ${footer(base)}
 </div>
 <div class="toast" id="toast" role="status"></div>
-${isCalc || p.kind === "converter" ? `<script src="${base}assets/engine.js"></script>` : ""}
-${isCalc ? `<script>window.CALC_PRESET=${JSON.stringify(p.preset || {})};</script><script src="${base}assets/app.js"></script>` : ""}
+<script>window.CALC_PRESET=${JSON.stringify(p.preset || {})};</script>
+<script src="${base}assets/prefs.js?v=${site.version}"></script>
+${isCalc || p.kind === "converter" ? `<script src="${base}assets/engine.js?v=${site.version}"></script>` : ""}
+${isCalc ? `<script src="${base}assets/app.js?v=${site.version}"></script>` : ""}
+${p.kind === "converter" ? `<script src="${base}assets/converter.js?v=${site.version}"></script>` : ""}
 </body>
 </html>
 `;

@@ -100,3 +100,56 @@ t("monto total máximo se reparte entre las apuestas", () => {
 });
 
 console.log("\n" + n + " pruebas en verde");
+
+// ---- v2.1: casos de regresión del informe de pruebas de usuario (1 dic 2026) ----
+t("informe: parley venezolano de 5 con US$20 = 550.08", () => {
+  const r = E.calculate({ type:"ACC", foldSize:5, stake:20, selections:[W("-150"),W("+130"),W("-110"),W("+105"),W("-120")] });
+  assert.strictEqual(r.totalReturn, 550.08); assert.strictEqual(r.totalProfit, 530.08);
+  const v = E.calculate({ type:"ACC", foldSize:5, stake:20, selections:[V(),W("+130"),W("-110"),W("+105"),W("-120")] });
+  assert.strictEqual(v.totalReturn, 330.05);
+});
+t("informe: combinada decimal de Ecuador con US$5 = 108.97", () => {
+  const r = E.calculate({ type:"ACC", foldSize:4, stake:5, selections:[W("1.85"),W("2.10"),W("1.65"),W("3.40")] });
+  assert.strictEqual(r.totalReturn, 108.97);
+  const v = E.calculate({ type:"ACC", foldSize:4, stake:5, selections:[W("1.85"),W("2.10"),W("1.65"),V()] });
+  assert.strictEqual(v.totalReturn, 32.05);
+});
+t("informe: round robin 2 de 4 con -110 y US$10 por apuesta = 218.68", () => {
+  const r = E.calculate({ type:"DBL", stake:10, selections:[W("-110"),W("-110"),W("-110"),W("-110")] });
+  assert.strictEqual(r.numberOfBets, 6); assert.strictEqual(r.totalReturn, 218.68); assert.strictEqual(r.totalProfit, 158.68);
+  const l = E.calculate({ type:"DBL", stake:10, selections:[W("-110"),W("-110"),W("-110"),L("-110")] });
+  assert.strictEqual(l.totalReturn, 109.34);
+  const v = E.calculate({ type:"DBL", stake:10, selections:[W("-110"),W("-110"),W("-110"),V()] });
+  assert.strictEqual(v.totalReturn, 166.61);
+  const p = E.calculate({ type:"ACC", foldSize:4, stake:10, selections:[W("-110"),W("-110"),W("-110"),W("-110")] });
+  assert.strictEqual(p.totalReturn, 132.83);
+});
+t("informe: Yankee con cuatro 2.00 y US$10 por apuesta = 720; cuarto perdido 200; cuarto sin acción 460", () => {
+  const w = E.calculate({ type:"YAN", stake:10, selections:[W("2"),W("2"),W("2"),W("2")] });
+  assert.strictEqual(w.totalReturn, 720);
+  assert.strictEqual(E.calculate({ type:"YAN", stake:10, selections:[W("2"),W("2"),W("2"),L("2")] }).totalReturn, 200);
+  assert.strictEqual(E.calculate({ type:"YAN", stake:10, selections:[W("2"),W("2"),W("2"),V()] }).totalReturn, 460);
+});
+t("informe: Yankee repartido hacia abajo: 9.90 apostados, premio 64.80", () => {
+  const r = E.calculate({ type:"YAN", stake:10, stakeType:"M", selections:[W("2"),W("2"),W("2"),W("2")] });
+  assert.strictEqual(r.unitStake, 0.9); assert.strictEqual(r.totalStake, 9.9); assert.strictEqual(r.totalReturn, 64.8); assert.strictEqual(r.totalProfit, 54.9);
+});
+t("informe: Yankee repartido exacto: premio 65.45 con unidad 10/11", () => {
+  const r = E.calculate({ type:"YAN", stake:10, stakeType:"E", selections:[W("2"),W("2"),W("2"),W("2")] });
+  assert.strictEqual(r.totalReturn, 65.45); assert.ok(Math.abs(r.unitStake - 10/11) < 1e-6);
+});
+t("informe: Trixie 2.00 con una perdida y US$10 = 40; parley de 3 con una sin acción = 40", () => {
+  assert.strictEqual(E.calculate({ type:"TRX", stake:10, selections:[W("2"),W("2"),L("2")] }).totalReturn, 40);
+  assert.strictEqual(E.calculate({ type:"TBL", stake:10, selections:[W("2"),W("2"),V()] }).totalReturn, 40);
+});
+t("informe: principiante COP 10.000 con -150, +130, -110 = 73.182", () => {
+  const r = E.calculate({ type:"TBL", stake:10000, selections:[W("-150"),W("+130"),W("-110")] });
+  assert.strictEqual(Math.round(r.totalReturn), 73182);
+});
+t("redondeo bancario del motor en x.xx4, x.xx5 y x.xx6", () => {
+  assert.strictEqual(E.round2(26.504), 26.5);
+  assert.strictEqual(E.round2(26.505), 26.5);   // mitad al par: 50 es par
+  assert.strictEqual(E.round2(26.515), 26.52);  // mitad al par: 52 es par
+  assert.strictEqual(E.round2(26.506), 26.51);
+});
+console.log("\n" + n + " pruebas en verde (total)");
