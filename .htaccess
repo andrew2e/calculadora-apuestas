@@ -20,6 +20,22 @@
 </IfModule>
 
 Options -Indexes
+ErrorDocument 404 /404.html
+
+# El dominio temporal de Hostinger no debe salir en buscadores (evita contenido duplicado con el dominio real).
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host ".hostingersite.com$" SITIO_TEMPORAL=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=SITIO_TEMPORAL
+</IfModule>
+
+# version.txt dice qué versión está publicada; nunca se guarda en caché para que la vigilancia lea la real.
+<IfModule mod_headers.c>
+  <FilesMatch "^version\.txt$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
 
 # Forzar HTTPS: activar cuando el dominio tenga SSL (bloque D).
 # <IfModule mod_rewrite.c>

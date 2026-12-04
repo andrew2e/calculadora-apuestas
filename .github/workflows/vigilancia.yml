@@ -1,0 +1,69 @@
+# Vigila que el sitio publicado siga en pie: portada, una calculadora, los archivos de estilo y código,
+# la página de error y que la versión publicada sea la de la rama deploy.
+# Si algo falla, GitHub avisa por correo a quien tocó este archivo por última vez.
+name: Vigilancia del sitio
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/vigilancia.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigilancia
+  cancel-in-progress: true
+
+env:
+  # Cambiar por el dominio real cuando exista (bloque D).
+  SITIO: https://blueviolet-ibex-243334.hostingersite.com
+
+jobs:
+  revisar:
+    name: Revisar el sitio
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Páginas y archivos
+        run: |
+          set -u
+          fallos=0
+          pedir() { curl -sS -L --max-time 30 --retry 3 --retry-delay 10 --retry-all-errors -A "vigilancia-calculadora" "$@"; }
+          revisar() { # dirección, código esperado, texto que debe traer
+            local cuerpo codigo
+            cuerpo="$(mktemp)"
+            codigo="$(pedir -o "$cuerpo" -w '%{http_code}' "$SITIO$1" || echo 000)"
+            if [ "$codigo" != "$2" ]; then echo "::error::$1 respondió $codigo (se esperaba $2)"; fallos=$((fallos+1)); return; fi
+            if ! grep -q "$3" "$cuerpo"; then echo "::error::$1 no trae «$3»"; fallos=$((fallos+1)); return; fi
+            echo "ok  $1 ($codigo)"
+          }
+          revisar / 200 'id="calculadora"'
+          revisar /parley-de-4-logros/ 200 'id="calculadora"'
+          revisar /glosario/ 200 '</html>'
+          revisar /esta-pagina-no-existe/ 404 'no encontrada'
+          # Los archivos que carga la portada (con su ?v=) tienen que responder.
+          for a in $(pedir "$SITIO/" | grep -oE 'assets/[a-z]+\.(css|js)\?v=[0-9a-f]+' | sort -u); do
+            codigo="$(pedir -o /dev/null -w '%{http_code}' "$SITIO/$a" || echo 000)"
+            if [ "$codigo" = 200 ]; then echo "ok  /$a"; else echo "::error::/$a respondió $codigo"; fallos=$((fallos+1)); fi
+          done
+          [ "$fallos" = 0 ] || exit 1
+
+      - name: Versión publicada
+        run: |
+          set -u
+          pedir() { curl -fsS -L --max-time 30 --retry 3 --retry-delay 10 --retry-all-errors "$@"; }
+          rama="$(pedir "https://raw.githubusercontent.com/${{ github.repository }}/deploy/version.txt" | tr -d '[:space:]')"
+          sitio="$(pedir -A "vigilancia-calculadora" "$SITIO/version.txt" | tr -d '[:space:]')"
+          echo "rama deploy: $rama"
+          echo "sitio:       $sitio"
+          [ "$rama" = "$sitio" ] && exit 0
+          # El hosting revisa cada 10 minutos: se le da margen antes de darlo por atascado.
+          fecha="$(pedir "https://api.github.com/repos/${{ github.repository }}/commits/deploy" | grep -m1 -oE '"date": *"[^"]+"' | grep -oE '[0-9T:Z-]{20}')"
+          minutos=$(( ( $(date -u +%s) - $(date -u -d "$fecha" +%s) ) / 60 ))
+          if [ "$minutos" -lt 30 ]; then echo "La rama deploy cambió hace $minutos min; el hosting aún puede estar copiando."; exit 0; fi
+          echo "::error::El sitio lleva $minutos min sin tomar la versión de la rama deploy."
+          exit 1

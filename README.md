@@ -40,6 +40,13 @@ En Hostinger, una tarea programada ejecuta cada 10 minutos `hosting/actualizar-s
 
 El `?v=` de los CSS y JS es un hash del contenido de cada archivo: cambia solo cuando cambia el archivo, así que no hay que subir ningún número a mano para que los navegadores carguen la versión nueva. Los finales de línea van fijados a LF (`.gitattributes`) para que el hash sea el mismo en Windows y en GitHub.
 
+## Protección ante caídas
+
+- El script del hosting no deja correr dos pasadas a la vez, valida la descarga antes de tocar nada y guarda el sitio anterior en `.sitio-anterior` (junto al script). Si la copia falla o el sitio queda sin portada, lo restaura solo.
+- `.github/workflows/vigilancia.yml` revisa el sitio cada 30 minutos: portada, una calculadora, los archivos de `assets/`, la página de error y que la versión publicada sea la de la rama `deploy`. Si falla, GitHub avisa por correo. Al cambiar de dominio hay que actualizar `SITIO` en ese archivo.
+- `404.html` (lo genera `build.js`) es la página de error; la activa `.htaccess`. El dominio temporal de Hostinger sale con `X-Robots-Tag: noindex` para que no se indexe duplicado.
+- Para volver atrás una publicación: revertir el commit en `main`; se publica solo como cualquier cambio.
+
 ## Rendimiento y caché
 
 - Las fuentes de Google cargan sin bloquear el primer pintado y los scripts van con `defer`.

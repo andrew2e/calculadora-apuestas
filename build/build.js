@@ -63,9 +63,9 @@ const CALC = `
         <tbody id="selbody"></tbody>
       </table></div>
       <div class="actions">
-        <button class="btn" id="calc">Calcular</button>
-        <button class="btn alt" id="compare">Comparar</button>
-        <button class="btn alt" id="clear">Limpiar</button>
+        <button type="button" class="btn" id="calc">Calcular</button>
+        <button type="button" class="btn alt" id="compare">Comparar</button>
+        <button type="button" class="btn alt" id="clear">Limpiar</button>
       </div>
     </section>
     <details id="settings">
@@ -135,12 +135,12 @@ function faqSchema(faq) {
 }
 
 function page(p) {
-  const base = p.slug ? "../" : "./";
+  const base = p.base || (p.slug ? "../" : "./");
   p.slugHref = p.slug ? p.slug + "/" : "";
   const url = SITE_URL ? `${SITE_URL}/${p.slugHref}` : "";
   const isCalc = p.kind === "calc";
   const appSchema = JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: p.title, applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: "es", url: url || undefined });
-  const body = isCalc ? CALC : p.kind === "converter" ? CONVERTER : `<section class="content" style="margin-top:28px">${content[p.body]}</section>`;
+  const body = isCalc ? CALC : p.kind === "converter" ? CONVERTER : `<section class="content" style="margin-top:28px">${p.html || content[p.body]}</section>`;
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -152,7 +152,7 @@ ${url ? `<link rel="canonical" href="${url}">` : ""}
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:type" content="website">
-<meta name="color-scheme" content="light dark">
+${p.noindex ? `<meta name="robots" content="noindex">\n` : ""}<meta name="color-scheme" content="light dark">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,15 @@ ${p.kind === "converter" ? `<script defer src="${base}assets/converter.js?v=${v(
 </html>
 `;
 }
+
+// Página de error 404: la sirve .htaccess (ErrorDocument). Usa rutas desde la raíz porque puede salir en cualquier carpeta.
+const notFound = { slug: "404", base: "/", kind: "error", noindex: true, crumb: "Página no encontrada",
+  title: "Página no encontrada", desc: "La página que buscas no existe o cambió de dirección. Vuelve a la calculadora de parley o elige una calculadora rápida.",
+  h1: "Página <span>no encontrada</span>", intro: "<p>La dirección que abriste no existe o cambió. Puedes volver al inicio o elegir una calculadora rápida aquí abajo.</p>",
+  html: '<p><a class="gocalc" href="/">Ir a la calculadora de parley</a></p>' };
+fs.writeFileSync(path.join(ROOT, "404.html"), page(notFound)
+  .replace(/<link rel="canonical"[^>]*>\n?/, "")
+  .replace(/<script type="application\/ld\+json">[^\n]*"BreadcrumbList"[^\n]*<\/script>\n?/, ""));
 
 let count = 0;
 for (const p of pages) {
