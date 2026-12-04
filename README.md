@@ -23,20 +23,20 @@ node build/build.js https://tudominio.com   # con sitemap.xml y robots.txt
 
 El resultado son `index.html`, las carpetas de cada página y `assets/`. Para publicar, se sube todo eso a la raíz del hosting (Hostinger: `public_html`).
 
-## Publicación automática (GitHub Actions)
+## Publicación automática
 
 El workflow `.github/workflows/deploy.yml` corre en cada push y pull request:
 
 1. **Pruebas**: regenera las páginas, comprueba que el HTML subido coincide con `build/build.js` y pasa las pruebas del motor y de la interfaz. Si algo falla, no se publica nada.
-2. **Build** (push a main): genera el sitio y junta en `dist/` solo lo que se publica, con el JavaScript minificado (`node build/dist.js`), y vuelve a pasar las pruebas de interfaz sobre esa versión (`TEST_ROOT=dist node tests/ui.test.js`). Queda descargable como artefacto "sitio" durante 14 días.
-3. **Publicar** (push a main): sube `dist/` a Hostinger por FTPS, solo los archivos que cambiaron. Está apagado hasta que exista la variable `DEPLOY_ENABLED = true`.
+2. **Build**: genera el sitio y junta en `dist/` solo lo que se publica, con el JavaScript minificado (`node build/dist.js`), y vuelve a pasar las pruebas de interfaz sobre esa versión (`TEST_ROOT=dist node tests/ui.test.js`). Queda descargable como artefacto "sitio" durante 14 días.
+3. **Publicar** (solo push a main): deja ese sitio generado en la rama `deploy`, con un `version.txt` que lleva el commit de main del que salió.
 
-Configuración en Settings > Secrets and variables > Actions:
+En Hostinger, una tarea programada ejecuta cada 10 minutos `hosting/actualizar-sitio.sh` (una copia que vive en el hosting, fuera de `public_html`). Si `version.txt` cambió, descarga la rama `deploy`, comprueba que es un sitio completo y actualiza `public_html`; deja un registro en `actualizar-sitio.log`. No hacen falta contraseñas ni Secrets: el repo es público y la rama se escribe con el token del propio workflow.
 
-- Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (cuenta FTP de Hostinger).
-- Variables: `DEPLOY_ENABLED` (`true` para publicar), `SITE_URL` (dominio, para sitemap, robots y canonical) y `FTP_DIR` (carpeta destino terminada en `/`, obligatoria; en Hostinger suele ser `./public_html/`).
-
-Antes de activar la publicación: si en `public_html` ya hay un `.htaccess` propio (por ejemplo, creado desde hPanel), el del repo lo sustituye; hay que pasar al del repo lo que se quiera conservar.
+- Un cambio en main tarda hasta unos 10–15 minutos en verse.
+- Para volver a una versión anterior: revertir el commit en main (se publica solo).
+- Para pausar la publicación: desactivar la tarea programada en hPanel > Advanced > Cron Jobs.
+- Opcional: la variable `SITE_URL` (Settings > Secrets and variables > Actions > Variables) con el dominio, para generar sitemap, robots y canonical.
 
 El `?v=` de los CSS y JS es un hash del contenido de cada archivo: cambia solo cuando cambia el archivo, así que no hay que subir ningún número a mano para que los navegadores carguen la versión nueva. Los finales de línea van fijados a LF (`.gitattributes`) para que el hash sea el mismo en Windows y en GitHub.
 

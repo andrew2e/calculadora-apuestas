@@ -1,17 +1,17 @@
 # Pruebas, build y publicación de la calculadora.
 # - En cada push y pull request: pruebas del motor y de la interfaz. Si fallan, no se publica.
-# - En push a cualquier rama: genera el sitio (artefacto descargable). En main, además, si la publicación está activada, lo sube a public_html de Hostinger por FTPS.
+# - En push a cualquier rama: genera el sitio (artefacto descargable).
+# - En push a main: deja el sitio generado en la rama `deploy` (solo lo que se publica, JS minificado).
+#   Hostinger lee esa rama con una tarea programada (hosting/actualizar-sitio.sh) y actualiza public_html.
+#   No hacen falta contraseñas ni Secrets: el repo es público y la rama se escribe con el token del workflow.
 #
-# Configuración (Settings > Secrets and variables > Actions):
-#   Variables: DEPLOY_ENABLED = true   (mientras no exista, el workflow solo prueba y genera)
-#              SITE_URL       = https://dominio.com   (opcional: genera sitemap.xml, robots.txt y canonical)
-#              FTP_DIR        = carpeta destino en el FTP, terminada en / (obligatoria para publicar).
-#                               En Hostinger suele ser ./public_html/ ; si la cuenta FTP ya entra en public_html, ./
-#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (cuenta FTP de Hostinger)
+# Opcional (Settings > Secrets and variables > Actions > Variables):
+#   SITE_URL = https://dominio.com   (genera sitemap.xml, robots.txt y canonical)
 name: Pruebas y publicación
 
 on:
   push:
+    branches-ignore: [deploy]
   pull_request:
   workflow_dispatch:
 
@@ -75,30 +75,27 @@ jobs:
           retention-days: 14
 
   deploy:
-    name: Publicar en Hostinger
+    name: Publicar (rama deploy)
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment: produccion
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: sitio
           path: dist/
-      - name: Comprobar la carpeta de destino
-        if: vars.FTP_DIR == ''
+      - name: Dejar el sitio generado en la rama deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "::error::Falta la variable FTP_DIR (carpeta destino en el FTP, terminada en /). En Hostinger suele ser ./public_html/"
-          exit 1
-      - name: Subir a public_html por FTPS
-        # v4.4.0, fijada por commit porque recibe las credenciales del FTP.
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ vars.FTP_DIR }}
-          # Solo sube lo que cambió (guarda un índice en el servidor). No borra archivos ajenos al sitio.
-          dangerous-clean-slate: false
+          cd dist
+          test -f index.html && test -d assets
+          echo "$GITHUB_SHA" > version.txt
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sitio generado desde ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy
