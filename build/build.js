@@ -5,6 +5,11 @@ const path = require("path");
 const { site, pages, quick } = require("./pages.js");
 const content = require("./content.js");
 const ROOT = path.join(__dirname, "..");
+// ?v= de cada archivo de assets: las 8 primeras cifras de su hash. Cambia solo cuando cambia el archivo,
+// así el navegador y la caché del hosting cargan la versión nueva sin tener que subir el número a mano.
+const crypto = require("crypto");
+const hashes = {};
+const v = (file) => (hashes[file] = hashes[file] || crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, "assets", file))).digest("hex").slice(0, 8));
 const SITE_URL = (process.argv[2] || "").replace(/\/$/, "");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -150,7 +155,7 @@ ${url ? `<link rel="canonical" href="${url}">` : ""}
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap">
-<link rel="stylesheet" href="${base}assets/styles.css?v=${site.version}">
+<link rel="stylesheet" href="${base}assets/styles.css?v=${v("styles.css")}">
 ${isCalc || p.kind === "converter" ? `<script type="application/ld+json">${appSchema}</script>` : ""}
 ${faqSchema(p.faq)}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: url ? SITE_URL + "/" : "./" }].concat(p.slug ? [{ "@type": "ListItem", position: 2, name: p.crumb, item: url || p.slugHref }] : []) })}</script>
@@ -179,10 +184,10 @@ ${nav(base, p)}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>window.CALC_PRESET=${JSON.stringify(p.preset || {})};</script>
-<script src="${base}assets/prefs.js?v=${site.version}"></script>
-${isCalc || p.kind === "converter" ? `<script src="${base}assets/engine.js?v=${site.version}"></script>` : ""}
-${isCalc ? `<script src="${base}assets/app.js?v=${site.version}"></script>` : ""}
-${p.kind === "converter" ? `<script src="${base}assets/converter.js?v=${site.version}"></script>` : ""}
+<script src="${base}assets/prefs.js?v=${v("prefs.js")}"></script>
+${isCalc || p.kind === "converter" ? `<script src="${base}assets/engine.js?v=${v("engine.js")}"></script>` : ""}
+${isCalc ? `<script src="${base}assets/app.js?v=${v("app.js")}"></script>` : ""}
+${p.kind === "converter" ? `<script src="${base}assets/converter.js?v=${v("converter.js")}"></script>` : ""}
 </body>
 </html>
 `;
