@@ -28,7 +28,7 @@ El resultado son `index.html`, las carpetas de cada página y `assets/`. Para pu
 El workflow `.github/workflows/deploy.yml` corre en cada push y pull request:
 
 1. **Pruebas**: regenera las páginas, comprueba que el HTML subido coincide con `build/build.js` y pasa las pruebas del motor y de la interfaz. Si algo falla, no se publica nada.
-2. **Build** (push a main): genera el sitio y junta en `dist/` solo lo que se publica (`node build/dist.js`). Queda descargable como artefacto "sitio" durante 14 días.
+2. **Build** (push a main): genera el sitio y junta en `dist/` solo lo que se publica, con el JavaScript minificado (`node build/dist.js`), y vuelve a pasar las pruebas de interfaz sobre esa versión (`TEST_ROOT=dist node tests/ui.test.js`). Queda descargable como artefacto "sitio" durante 14 días.
 3. **Publicar** (push a main): sube `dist/` a Hostinger por FTPS, solo los archivos que cambiaron. Está apagado hasta que exista la variable `DEPLOY_ENABLED = true`.
 
 Configuración en Settings > Secrets and variables > Actions:
@@ -37,6 +37,12 @@ Configuración en Settings > Secrets and variables > Actions:
 - Variables: `DEPLOY_ENABLED` (`true` para publicar), `SITE_URL` (dominio, para sitemap, robots y canonical) y `FTP_DIR` (carpeta destino, por defecto la raíz de la cuenta FTP).
 
 El `?v=` de los CSS y JS es un hash del contenido de cada archivo: cambia solo cuando cambia el archivo, así que no hay que subir ningún número a mano para que los navegadores carguen la versión nueva. Los finales de línea van fijados a LF (`.gitattributes`) para que el hash sea el mismo en Windows y en GitHub.
+
+## Rendimiento y caché
+
+- Las fuentes de Google cargan sin bloquear el primer pintado y los scripts van con `defer`.
+- `.htaccess` (se publica con el sitio): compresión, caché de un año para CSS/JS/SVG (llevan `?v=` por hash) y revalidación del HTML, más cabeceras de seguridad básicas. El bloque para forzar HTTPS está comentado hasta que el dominio tenga SSL.
+- Lighthouse en móvil (4 de diciembre de 2026, local): rendimiento 98–100, accesibilidad, buenas prácticas y SEO 100.
 
 ## Cómo probar
 

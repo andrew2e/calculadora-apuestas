@@ -1,10 +1,10 @@
 /* Calculadora de Parley v2.0 · estilos */
 :root{
   --bg:#f3f5f1; --paper:#fff; --ink:#15241c; --muted:#5d6b63; --line:#d6ddd6;
-  --accent:#0b7a3b; --accent-ink:#fff; --gold:#c98a00; --win:#0b7a3b; --lose:#b3261e; --void:#7a6b00; --soft:#e7f1ea; --nav-accent:#f2b53a;
+  --accent:#0b7a3b; --accent-ink:#fff; --gold:#c98a00; --win:#0b7a3b; --lose:#b3261e; --void:#7a6b00; --soft:#e7f1ea; --nav-accent:#f2b53a; --gold-on-ink:#f2b53a;
   --display:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--paper:#172119;--ink:#e8efe9;--muted:#98a89e;--line:#2b3a30;--accent:#39c46d;--accent-ink:#0b1a10;--gold:#f0b740;--win:#39c46d;--lose:#ff7b72;--void:#e0c45a;--soft:#1e2d23;--nav-accent:#8a5b00;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--paper:#172119;--ink:#e8efe9;--muted:#98a89e;--line:#2b3a30;--accent:#39c46d;--accent-ink:#0b1a10;--gold:#f0b740;--win:#39c46d;--lose:#ff7b72;--void:#e0c45a;--soft:#1e2d23;--nav-accent:#8a5b00;--gold-on-ink:#7a5200;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;font-size:15px;line-height:1.55;padding:0 16px 48px}
@@ -79,7 +79,7 @@ tr.sel.W td.num{color:var(--win)} tr.sel.L td.num{color:var(--lose)} tr.sel.V td
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .ticket{position:sticky;top:76px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ticket .head{background:var(--ink);color:var(--paper);padding:14px 18px;font-family:var(--display);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ticket .head .name{color:var(--gold);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-align:right}
+.ticket .head .name{color:var(--gold-on-ink);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-align:right}
 .ticket dl{margin:0;padding:8px 18px;display:grid;grid-template-columns:1fr auto;row-gap:6px;font-variant-numeric:tabular-nums}
 .ticket dt{color:var(--muted);font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .ticket dd{margin:0;font-family:var(--display);font-weight:500;text-align:right;padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -121,7 +121,8 @@ details h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:up
 .conv-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
 .conv-box output{display:block;font-family:var(--display);font-size:22px;font-weight:700;min-height:40px;padding:6px 0}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:grid;gap:12px}
-footer nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-right:14px;white-space:nowrap}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer nav a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
 footer nav a:hover{text-decoration:underline}
 .chip18{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--lose);color:var(--lose);font-weight:700;font-size:12px;vertical-align:middle;margin-right:6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}

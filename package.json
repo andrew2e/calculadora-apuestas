@@ -8,6 +8,7 @@
     "test": "node tests/engine.test.js && node tests/ui.test.js"
   },
   "devDependencies": {
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.0.1",
+    "terser": "^5.51.4"
   }
 }

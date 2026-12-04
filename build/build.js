@@ -43,7 +43,7 @@ const CALC = `
   <div>
     <section class="card">
       <h2><span class="n">1</span> Tipo de apuesta</h2>
-      <div class="modes" id="modes" role="tablist"></div>
+      <div class="modes" id="modes" role="group" aria-label="Tipo de apuesta"></div>
       <div id="sysrow" hidden><div class="types" id="types"></div></div>
       <div class="desc" id="desc"></div>
     </section>
@@ -153,8 +153,11 @@ ${url ? `<link rel="canonical" href="${url}">` : ""}
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap"></noscript>
 <link rel="stylesheet" href="${base}assets/styles.css?v=${v("styles.css")}">
 ${isCalc || p.kind === "converter" ? `<script type="application/ld+json">${appSchema}</script>` : ""}
 ${faqSchema(p.faq)}
@@ -163,6 +166,7 @@ ${faqSchema(p.faq)}
 <body>
 ${nav(base, p)}
 <div class="wrap">
+<main id="contenido">
   <header class="top" id="inicio">
     ${p.slug ? `<div class="crumbs"><a href="${base}">Inicio</a> › ${esc(p.crumb)}</div>` : ""}
     <div class="tag">${site.tagline}</div>
@@ -180,14 +184,15 @@ ${nav(base, p)}
     <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Cada una abre la calculadora con el tipo de apuesta y la cantidad de logros ya puestos. Guárdala en la pantalla de inicio del teléfono.</p>
     ${quickGrid(base, p.slug)}
   </section>
+</main>
   ${footer(base)}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>window.CALC_PRESET=${JSON.stringify(p.preset || {})};</script>
-<script src="${base}assets/prefs.js?v=${v("prefs.js")}"></script>
-${isCalc || p.kind === "converter" ? `<script src="${base}assets/engine.js?v=${v("engine.js")}"></script>` : ""}
-${isCalc ? `<script src="${base}assets/app.js?v=${v("app.js")}"></script>` : ""}
-${p.kind === "converter" ? `<script src="${base}assets/converter.js?v=${v("converter.js")}"></script>` : ""}
+<script defer src="${base}assets/prefs.js?v=${v("prefs.js")}"></script>
+${isCalc || p.kind === "converter" ? `<script defer src="${base}assets/engine.js?v=${v("engine.js")}"></script>` : ""}
+${isCalc ? `<script defer src="${base}assets/app.js?v=${v("app.js")}"></script>` : ""}
+${p.kind === "converter" ? `<script defer src="${base}assets/converter.js?v=${v("converter.js")}"></script>` : ""}
 </body>
 </html>
 `;

@@ -2,7 +2,8 @@
 // Se corre con: node tests/ui.test.js (después de node build/build.js)
 const { JSDOM } = require("jsdom");
 const fs = require("fs"); const path = require("path");
-const ROOT = path.join(__dirname, "..");
+// TEST_ROOT=dist prueba la versión minificada que se publica (node build/dist.js antes).
+const ROOT = process.env.TEST_ROOT ? path.resolve(process.env.TEST_ROOT) : path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const engine = read("assets/engine.js"), app = read("assets/app.js"), prefs = read("assets/prefs.js"), converter = read("assets/converter.js");
 const pages = require("../build/pages.js").pages;

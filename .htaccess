@@ -1,0 +1,29 @@
+# Calculadora de Parley: compresión, caché y cabeceras de seguridad (Hostinger / LiteSpeed).
+
+# Compresión
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json text/plain application/xml
+</IfModule>
+
+# Caché: CSS y JS llevan ?v=<hash del archivo>, así que pueden guardarse un año.
+# El HTML se revalida siempre, para que los cambios se vean al publicar.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+Options -Indexes
+
+# Forzar HTTPS: activar cuando el dominio tenga SSL (bloque D).
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

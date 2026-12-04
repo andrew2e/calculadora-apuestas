@@ -51,10 +51,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
       - name: Generar el sitio
         run: node build/build.js ${{ vars.SITE_URL }}
-      - name: Juntar lo que se publica en dist/
+      - name: Juntar lo que se publica en dist/ (JS minificado)
         run: node build/dist.js
+      - name: Probar la interfaz sobre lo que se publica
+        run: node tests/ui.test.js
+        env:
+          TEST_ROOT: dist
       - uses: actions/upload-artifact@v4
         with:
           name: sitio

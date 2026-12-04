@@ -10,9 +10,12 @@
 <meta property="og:description" content="Calcula cuánto paga una apuesta directa (un solo logro) con logro americano o decimal.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap">
-<link rel="stylesheet" href="../assets/styles.css?v=0773d1f3">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/styles.css?v=33a814fa">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de apuesta directa","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"inLanguage":"es"}</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"./"},{"@type":"ListItem","position":2,"name":"Apuesta directa","item":"apuesta-directa/"}]}</script>
@@ -27,6 +30,7 @@
   </div>
 </div></nav>
 <div class="wrap">
+<main id="contenido">
   <header class="top" id="inicio">
     <div class="crumbs"><a href="../">Inicio</a> › Apuesta directa</div>
     <div class="tag">Béisbol · Fútbol · Básquet · NFL · Hockey · Tenis</div>
@@ -42,7 +46,7 @@
   <div>
     <section class="card">
       <h2><span class="n">1</span> Tipo de apuesta</h2>
-      <div class="modes" id="modes" role="tablist"></div>
+      <div class="modes" id="modes" role="group" aria-label="Tipo de apuesta"></div>
       <div id="sysrow" hidden><div class="types" id="types"></div></div>
       <div class="desc" id="desc"></div>
     </section>
@@ -113,6 +117,7 @@
     <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Cada una abre la calculadora con el tipo de apuesta y la cantidad de logros ya puestos. Guárdala en la pantalla de inicio del teléfono.</p>
     <div class="quick" id="quick"><a href="../" ><b>Calculadora de parley</b><small>Parley de 3 logros</small></a><a href="../parley-de-2-logros/" ><b>Parley de 2 logros</b><small>El más corto</small></a><a href="../parley-de-4-logros/" ><b>Parley de 4 logros</b><small>&nbsp;</small></a><a href="../parley-de-5-logros/" ><b>Parley de 5 logros</b><small>&nbsp;</small></a><a href="../parley-de-10-logros/" ><b>Parley de 10 logros</b><small>&nbsp;</small></a><a href="../parley-de-12-logros/" ><b>Parley de 12 logros</b><small>&nbsp;</small></a><a href="../parley-de-15-logros/" ><b>Parley de 15 logros</b><small>El máximo</small></a><a href="../calculadora-parley-en-dolares/" ><b>Parley en dólares</b><small>Moneda USD</small></a><a href="../calculadora-parley-decimal/" ><b>Parley decimal</b><small>Cuota 1.85, 2.10</small></a><a href="../apuesta-directa/" aria-current="page"><b>Apuesta directa</b><small>Un solo logro</small></a><a href="../sistema-2-de-3/" ><b>Sistema 2 de 3</b><small>3 apuestas</small></a><a href="../round-robin/" ><b>Round robin</b><small>Sistema k de n</small></a><a href="../trixie/" ><b>Trixie</b><small>3 logros · 4 apuestas</small></a><a href="../patente/" ><b>Patente</b><small>3 logros · 7 apuestas</small></a><a href="../yankee/" ><b>Yankee</b><small>4 logros · 11 apuestas</small></a><a href="../canadiense/" ><b>Canadiense</b><small>5 logros · 26 apuestas</small></a><a href="../heinz/" ><b>Heinz</b><small>6 logros · 57 apuestas</small></a><a href="../super-heinz/" ><b>Super Heinz</b><small>7 logros · 120 apuestas</small></a><a href="../goliat/" ><b>Goliat</b><small>8 logros · 247 apuestas</small></a><a href="../convertidor-de-logros/" ><b>Convertidor de logros</b><small>Americano, decimal, fracción</small></a></div>
   </section>
+</main>
   <footer>
   <nav aria-label="Pie de página"><a href="../">Inicio</a><a href="../#rapidas">Calculadoras rápidas</a><a href="../glosario/">Glosario</a><a href="../ayuda/">Ayuda</a><a href="../como-se-financia/">Cómo se financia</a><a href="../juego-responsable/">Juego responsable</a><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a><a href="../contacto/">Contacto</a></nav>
   <div><span class="chip18">18+</span> Apuesta solo lo que puedes perder. Esta herramienta es informativa; el premio final depende de las reglas de cada casa. 18+</div>
@@ -121,9 +126,9 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>window.CALC_PRESET={"mode":"directa","n":1};</script>
-<script src="../assets/prefs.js?v=f24cb9b4"></script>
-<script src="../assets/engine.js?v=1a4718e5"></script>
-<script src="../assets/app.js?v=e10d67ed"></script>
+<script defer src="../assets/prefs.js?v=f24cb9b4"></script>
+<script defer src="../assets/engine.js?v=1a4718e5"></script>
+<script defer src="../assets/app.js?v=e10d67ed"></script>
 
 </body>
 </html>
