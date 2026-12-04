@@ -16,6 +16,12 @@ log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 
 [ -d "$DEST" ] || { log "ERROR: no existe $DEST"; exit 1; }
 
+# La primera vez deja constancia de que la tarea corre y de qué herramientas hay.
+if [ ! -f "$BASE/.deploy-revisado" ]; then
+  log "Primera ejecución. curl: $(command -v curl || echo NO HAY) | tar: $(command -v tar || echo NO HAY) | rsync: $(command -v rsync || echo 'no hay, se copia con cp')"
+  touch "$BASE/.deploy-revisado"
+fi
+
 # 1. ¿Hay versión nueva? version.txt lleva el commit de main del que salió el sitio.
 #    Si la rama deploy no existe todavía, no hace nada.
 NUEVA="$(curl -fsS --max-time 30 "$RAW/version.txt" 2>/dev/null | tr -d '[:space:]')" || exit 0
