@@ -1,7 +1,7 @@
 /* Calculadora de Parley v2.0 · estilos */
 :root{
   --bg:#f3f5f1; --paper:#fff; --ink:#15241c; --muted:#5d6b63; --line:#d6ddd6;
-  --accent:#0b7a3b; --accent-ink:#fff; --gold:#c98a00; --win:#0b7a3b; --lose:#b3261e; --void:#7a6b00; --soft:#e7f1ea; --nav-accent:#f2b53a; --gold-on-ink:#f2b53a;
+  --accent:#0b7a3b; --accent-ink:#fff; --gold:#c98a00; --win:#0b7a3b; --lose:#b3261e; --void:#7a6b00; --soft:#e7f1ea; --nav-accent:#f2b53a; --gold-on-ink:#c98a00;
   --display:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--paper:#172119;--ink:#e8efe9;--muted:#98a89e;--line:#2b3a30;--accent:#39c46d;--accent-ink:#0b1a10;--gold:#f0b740;--win:#39c46d;--lose:#ff7b72;--void:#e0c45a;--soft:#1e2d23;--nav-accent:#8a5b00;--gold-on-ink:#7a5200;color-scheme:dark}}

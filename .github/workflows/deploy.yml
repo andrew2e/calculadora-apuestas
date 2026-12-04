@@ -5,7 +5,8 @@
 # Configuración (Settings > Secrets and variables > Actions):
 #   Variables: DEPLOY_ENABLED = true   (mientras no exista, el workflow solo prueba y genera)
 #              SITE_URL       = https://dominio.com   (opcional: genera sitemap.xml, robots.txt y canonical)
-#              FTP_DIR        = carpeta destino en el FTP, terminada en / (por defecto ./, la raíz de la cuenta FTP)
+#              FTP_DIR        = carpeta destino en el FTP, terminada en / (obligatoria para publicar).
+#                               En Hostinger suele ser ./public_html/ ; si la cuenta FTP ya entra en public_html, ./
 #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (cuenta FTP de Hostinger)
 name: Pruebas y publicación
 
@@ -13,6 +14,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -33,9 +37,11 @@ jobs:
         run: node build/build.js
       - name: Comprobar que el HTML subido está regenerado
         run: |
-          if ! git diff --quiet -- '*.html'; then
+          # Incluye páginas nuevas sin subir (archivos sin seguimiento), no solo las modificadas.
+          cambios=$(git status --porcelain -- '*.html')
+          if [ -n "$cambios" ]; then
             echo "::error::El HTML del repo no coincide con build/build.js. Ejecuta 'node build/build.js' y sube el resultado."
-            git diff --stat -- '*.html'
+            echo "$cambios"
             exit 1
           fi
       - name: Pruebas del motor y de la interfaz
@@ -79,14 +85,20 @@ jobs:
         with:
           name: sitio
           path: dist/
+      - name: Comprobar la carpeta de destino
+        if: vars.FTP_DIR == ''
+        run: |
+          echo "::error::Falta la variable FTP_DIR (carpeta destino en el FTP, terminada en /). En Hostinger suele ser ./public_html/"
+          exit 1
       - name: Subir a public_html por FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        # v4.4.0, fijada por commit porque recibe las credenciales del FTP.
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_DIR || './' }}
+          server-dir: ${{ vars.FTP_DIR }}
           # Solo sube lo que cambió (guarda un índice en el servidor). No borra archivos ajenos al sitio.
           dangerous-clean-slate: false

@@ -34,7 +34,9 @@ El workflow `.github/workflows/deploy.yml` corre en cada push y pull request:
 Configuración en Settings > Secrets and variables > Actions:
 
 - Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (cuenta FTP de Hostinger).
-- Variables: `DEPLOY_ENABLED` (`true` para publicar), `SITE_URL` (dominio, para sitemap, robots y canonical) y `FTP_DIR` (carpeta destino, por defecto la raíz de la cuenta FTP).
+- Variables: `DEPLOY_ENABLED` (`true` para publicar), `SITE_URL` (dominio, para sitemap, robots y canonical) y `FTP_DIR` (carpeta destino terminada en `/`, obligatoria; en Hostinger suele ser `./public_html/`).
+
+Antes de activar la publicación: si en `public_html` ya hay un `.htaccess` propio (por ejemplo, creado desde hPanel), el del repo lo sustituye; hay que pasar al del repo lo que se quiera conservar.
 
 El `?v=` de los CSS y JS es un hash del contenido de cada archivo: cambia solo cuando cambia el archivo, así que no hay que subir ningún número a mano para que los navegadores carguen la versión nueva. Los finales de línea van fijados a LF (`.gitattributes`) para que el hash sea el mismo en Windows y en GitHub.
 

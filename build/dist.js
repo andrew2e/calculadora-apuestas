@@ -19,7 +19,7 @@ const copy = (rel) => {
 
 copy("assets");
 for (const p of pages) copy(p.slug ? p.slug : "index.html");
-const extras = ["sitemap.xml", "robots.txt", ".htaccess", "favicon.ico", "favicon.svg", "404.html"].filter(copy);
+const extras = ["sitemap.xml", "robots.txt", ".htaccess", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "404.html"].filter(copy);
 
 (async () => {
   const { minify } = require("terser");
