@@ -1,6 +1,6 @@
 # Pruebas, build y publicación de la calculadora.
 # - En cada push y pull request: pruebas del motor y de la interfaz. Si fallan, no se publica.
-# - En push a main: genera el sitio y, si la publicación está activada, lo sube a public_html de Hostinger por FTPS.
+# - En push a cualquier rama: genera el sitio (artefacto descargable). En main, además, si la publicación está activada, lo sube a public_html de Hostinger por FTPS.
 #
 # Configuración (Settings > Secrets and variables > Actions):
 #   Variables: DEPLOY_ENABLED = true   (mientras no exista, el workflow solo prueba y genera)
@@ -11,7 +11,6 @@ name: Pruebas y publicación
 
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
