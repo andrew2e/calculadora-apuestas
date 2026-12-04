@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayuda: cómo usar la calculadora de parley | Calculadora de Parley</title>
+<meta name="description" content="Paso a paso para calcular un parley, una directa o un sistema, cambiar el formato de logro, la moneda y activar el bono por número de logros.">
+
+<meta property="og:title" content="Ayuda: cómo usar la calculadora de parley">
+<meta property="og:description" content="Paso a paso para calcular un parley, una directa o un sistema, cambiar el formato de logro, la moneda y activar el bono por número de logros.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/styles.css?v=fef6d8d4">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"./"},{"@type":"ListItem","position":2,"name":"Ayuda","item":"ayuda/"}]}</script>
+</head>
+<body>
+<nav class="menu" aria-label="Navegación principal"><div class="bar">
+  <a class="brand" href="../">Calculadora de <span>Parley</span></a>
+  <ul><li><a class="item" href="../" >Inicio</a></li><li><a class="item" href="../#rapidas" >Calculadoras rápidas</a></li><li><a class="item" href="../#comparar" >Comparar</a></li><li><a class="item" href="../glosario/" >Glosario</a></li><li><a class="item" href="../ayuda/" aria-current="page">Ayuda</a></li><li><a class="item" href="../#ajustes" >Ajustes</a></li></ul>
+  <div class="prefs">
+    <div class="field"><label for="currency">Moneda</label><select id="currency"></select></div>
+    <div class="field"><label for="odds_format">Formato</label><select id="odds_format"><option value="A">Logro · -110</option><option value="D">Decimal · 1.91</option><option value="F">Fracción · 10/11</option></select></div>
+  </div>
+</div></nav>
+<div class="wrap">
+<main id="contenido">
+  <header class="top" id="inicio">
+    <div class="crumbs"><a href="../">Inicio</a> › Ayuda</div>
+    <div class="tag">Béisbol · Fútbol · Básquet · NFL · Hockey · Tenis</div>
+    <div class="titles"><h1><span>Ayuda</span></h1><span class="version">versión 2.1.1</span></div>
+    
+    <div class="intro-row">
+      <div class="intro"></div>
+      <aside class="ad-slot" aria-label="Espacio publicitario"><div><b>Publicidad</b>Espacio reservado · 300 × 250</div></aside>
+    </div>
+  </header>
+  <section class="content" style="margin-top:28px">
+<h2>Calcular un parley</h2>
+<ol>
+<li>Elige Parley arriba del formulario. Es la opción por defecto.</li>
+<li>Pon cuántas selecciones (logros) tiene tu ticket, de 2 a 15.</li>
+<li>Escribe el monto. Es lo que pones en el ticket.</li>
+<li>Escribe cada logro en el formato que uses: -150 y +130 en americano, 1.67 y 2.30 en decimal. Al lado aparece la conversión.</li>
+<li>Deja cada logro en Ganó para ver cuánto pagaría el ticket completo. Para simular un resultado real, marca los que perdieron o quedaron en empate.</li>
+<li>Pulsa Calcular. El ticket muestra el logro combinado (el producto de todos los logros), el premio (lo que cobras, con tu monto incluido) y la ganancia neta (premio menos monto).</li>
+</ol>
+<h2>Calcular una directa</h2>
+<p>Elige Directa. Con un logro ves el premio de esa apuesta. Si pones varios logros, cada uno es una directa aparte con el mismo monto y abajo ves la suma. Sirve para comparar un grupo de directas con el parley que armarías con los mismos logros.</p>
+<h2>Calcular un sistema</h2>
+<p>Elige Sistema y después el tipo. Sistema k de n te deja elegir cuántas selecciones van en cada parley (k) y cuántas tienes (n); los sistemas con nombre (Trixie, Patente, Yankee, Canadiense, Heinz, Super Heinz, Goliat) fijan el número de selecciones. En el paso 2, Logros y monto, aparece el campo "El monto es": por cada apuesta del sistema, o un total que se reparte entre ellas. Con "Total, repartido (redondeo abajo)" cada apuesta se redondea hacia abajo al centavo y el total real puede quedar un poco por debajo del que escribiste. Con "Total, repartido exacto" el motor usa el valor exacto con decimales internos y el ticket muestra el monto por apuesta con cuatro decimales; las líneas del desglose se redondean por separado, y si su suma no coincide con el premio por un centavo, el ticket lo muestra como ajuste de redondeo.</p>
+<p>En un sistema no se muestra el logro combinado: ese número es el producto de todos los logros y solo tiene sentido en un parley completo. El premio de un sistema sale de sumar cada parley parcial.</p>
+<h2>Comparar</h2>
+<p>Con los mismos logros y resultados, el botón Comparar muestra cuánto pagaría cada tipo de apuesta disponible: el parley completo, los sistemas k de n y los sistemas con nombre. Puedes comparar de dos formas: con el mismo monto por apuesta (cada tipo arriesga más cuantas más apuestas tenga) o con el mismo monto total (lo que pusiste en el ticket se reparte exacto entre las apuestas de cada tipo). La fila en verde es la de mayor ganancia neta con esos resultados; mira siempre la columna de monto total antes de decidir. No es una recomendación: cambia los resultados y cambia la fila. La comparación no incluye bonos.</p>
+<h2>Formato de logro y moneda</h2>
+<p>Arriba a la derecha eliges el formato del logro (americano, decimal o fracción) y la moneda. Si cambias el formato con logros ya escritos, se convierten solos. La moneda solo cambia el símbolo y los separadores: la calculadora no convierte entre monedas. Las dos cosas quedan guardadas en tu dispositivo.</p>
+<h2>Bono por número de logros</h2>
+<p>En Ajustes, elige la casa cuyo bono quieres aplicar o escribe tu propia tabla. El bono es un porcentaje extra sobre la ganancia neta de un parley ganador y crece con la cantidad de logros. Cada plantilla muestra su tabla de porcentajes, el logro mínimo por selección, el tope si lo hay (en la moneda del operador, que no cambia con la moneda que elijas aquí), la fuente y la fecha en que se consultó. Si un logro está por debajo del mínimo, no hay bono y la calculadora lo avisa. Las tablas vienen de las páginas públicas de los operadores y pueden cambiar; la cifra que manda es la de tu casa.</p>
+<p>Cómo se redondea: el premio sin bono y la ganancia neta se redondean a dos decimales. El bono se calcula sobre esa ganancia neta ya redondeada y se redondea aparte. El premio final es la suma de los dos números que ves. El redondeo es el mismo en todo el sitio: a dos decimales, y cuando el tercer decimal es exactamente 5 se redondea al par (26.505 queda en 26.50 y 26.515 en 26.52), que es como redondean los sistemas de las casas.</p>
+<h2>Empates y partidos suspendidos</h2>
+<p>Marca el logro como Empate / no acción. Sale del cálculo y el parley se paga con los que quedan, que es lo que hacen las casas de la región. Un parley de dos con un empate se convierte en directa; un sistema recalcula cada parley parcial.</p>
+<h2>Lo que la calculadora no hace</h2>
+<p>No tiene cuotas en vivo ni te dice qué apostar. No aplica topes de ganancia por ticket ni reglas particulares de cada casa (mínimos, máximos, mercados excluidos del bono). El resultado es orientativo: el premio final lo fija tu casa con sus reglas.</p>
+<h2>Compartir y guardar</h2>
+<p>Copiar ticket pone el resumen en el portapapeles para pegarlo en WhatsApp o donde quieras. Compartir abre el menú de tu teléfono; si tu navegador no tiene ese menú, copia el ticket y te lo dice. Si usas una calculadora rápida (por ejemplo, Parley de 5 logros) puedes añadirla a la pantalla de inicio del teléfono desde el menú del navegador y queda como una app.</p></section>
+  
+  <section class="card" id="rapidas" style="margin-top:28px">
+    <h2>Calculadoras rápidas</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Cada una abre la calculadora con el tipo de apuesta y la cantidad de logros ya puestos. Guárdala en la pantalla de inicio del teléfono.</p>
+    <div class="quick" id="quick"><a href="../" ><b>Calculadora de parley</b><small>Parley de 3 logros</small></a><a href="../parley-de-2-logros/" ><b>Parley de 2 logros</b><small>El más corto</small></a><a href="../parley-de-4-logros/" ><b>Parley de 4 logros</b><small>&nbsp;</small></a><a href="../parley-de-5-logros/" ><b>Parley de 5 logros</b><small>&nbsp;</small></a><a href="../parley-de-10-logros/" ><b>Parley de 10 logros</b><small>&nbsp;</small></a><a href="../parley-de-12-logros/" ><b>Parley de 12 logros</b><small>&nbsp;</small></a><a href="../parley-de-15-logros/" ><b>Parley de 15 logros</b><small>El máximo</small></a><a href="../calculadora-parley-en-dolares/" ><b>Parley en dólares</b><small>Moneda USD</small></a><a href="../calculadora-parley-decimal/" ><b>Parley decimal</b><small>Cuota 1.85, 2.10</small></a><a href="../apuesta-directa/" ><b>Apuesta directa</b><small>Un solo logro</small></a><a href="../sistema-2-de-3/" ><b>Sistema 2 de 3</b><small>3 apuestas</small></a><a href="../round-robin/" ><b>Round robin</b><small>Sistema k de n</small></a><a href="../trixie/" ><b>Trixie</b><small>3 logros · 4 apuestas</small></a><a href="../patente/" ><b>Patente</b><small>3 logros · 7 apuestas</small></a><a href="../yankee/" ><b>Yankee</b><small>4 logros · 11 apuestas</small></a><a href="../canadiense/" ><b>Canadiense</b><small>5 logros · 26 apuestas</small></a><a href="../heinz/" ><b>Heinz</b><small>6 logros · 57 apuestas</small></a><a href="../super-heinz/" ><b>Super Heinz</b><small>7 logros · 120 apuestas</small></a><a href="../goliat/" ><b>Goliat</b><small>8 logros · 247 apuestas</small></a><a href="../convertidor-de-logros/" ><b>Convertidor de logros</b><small>Americano, decimal, fracción</small></a></div>
+  </section>
+</main>
+  <footer>
+  <nav aria-label="Pie de página"><a href="../">Inicio</a><a href="../#rapidas">Calculadoras rápidas</a><a href="../glosario/">Glosario</a><a href="../ayuda/">Ayuda</a><a href="../como-se-financia/">Cómo se financia</a><a href="../juego-responsable/">Juego responsable</a><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a><a href="../contacto/">Contacto</a></nav>
+  <div><span class="chip18">18+</span> Apuesta solo lo que puedes perder. Esta herramienta es informativa; el premio final depende de las reglas de cada casa. 18+</div>
+  <div>© 2026 Calculadora de Parley · versión 2.1.1 · Motor de cálculo verificado contra reglas publicadas de operadores y contra la referencia británica (188 casos en v1.0).</div>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>window.CALC_PRESET={};</script>
+<script defer src="../assets/prefs.js?v=f24cb9b4"></script>
+
+
+
+</body>
+</html>

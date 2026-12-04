@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertidor de logros: americano, decimal, fracción y probabilidad | Calculadora de Parley</title>
+<meta name="description" content="Convierte logros americanos a cuota decimal y fracción, y ve la probabilidad implícita de cada uno.">
+
+<meta property="og:title" content="Convertidor de logros: americano, decimal, fracción y probabilidad">
+<meta property="og:description" content="Convierte logros americanos a cuota decimal y fracción, y ve la probabilidad implícita de cada uno.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lato:wght@300;400;700&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/styles.css?v=fef6d8d4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Convertidor de logros: americano, decimal, fracción y probabilidad","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"inLanguage":"es"}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"./"},{"@type":"ListItem","position":2,"name":"Convertidor de logros","item":"convertidor-de-logros/"}]}</script>
+</head>
+<body>
+<nav class="menu" aria-label="Navegación principal"><div class="bar">
+  <a class="brand" href="../">Calculadora de <span>Parley</span></a>
+  <ul><li><a class="item" href="../" >Inicio</a></li><li><a class="item" href="../#rapidas" >Calculadoras rápidas</a></li><li><a class="item" href="../#comparar" >Comparar</a></li><li><a class="item" href="../glosario/" >Glosario</a></li><li><a class="item" href="../ayuda/" >Ayuda</a></li><li><a class="item" href="../#ajustes" >Ajustes</a></li></ul>
+  <div class="prefs">
+    <div class="field"><label for="currency">Moneda</label><select id="currency"></select></div>
+    <div class="field"><label for="odds_format">Formato</label><select id="odds_format"><option value="A">Logro · -110</option><option value="D">Decimal · 1.91</option><option value="F">Fracción · 10/11</option></select></div>
+  </div>
+</div></nav>
+<div class="wrap">
+<main id="contenido">
+  <header class="top" id="inicio">
+    <div class="crumbs"><a href="../">Inicio</a> › Convertidor de logros</div>
+    <div class="tag">Béisbol · Fútbol · Básquet · NFL · Hockey · Tenis</div>
+    <div class="titles"><h1>Convertidor de <span>logros</span></h1><span class="version">versión 2.1.1</span></div>
+    
+    <div class="intro-row">
+      <div class="intro"><p>Escribe un logro (cuota) en cualquier formato y ve los otros dos más la probabilidad implícita, que es lo que la casa dice que cree sobre ese resultado. Un -150 es 1.67 en decimal, 2/3 en fracción y un 60 % de probabilidad implícita. Un +150 es 2.50, 3/2 y 40 %.</p><p>La suma de las probabilidades implícitas de todos los resultados de un partido pasa del 100 %; ese exceso es el margen de la casa.</p></div>
+      <aside class="ad-slot" aria-label="Espacio publicitario"><div><b>Publicidad</b>Espacio reservado · 300 × 250</div></aside>
+    </div>
+  </header>
+  
+<section class="card" style="margin-top:28px">
+  <h2>Convertidor</h2>
+  <div class="row">
+    <div class="field"><label for="cv_in">Logro o cuota</label><input type="text" id="cv_in" inputmode="decimal" placeholder="-150, 2.50 o 3/2" value="-150"><small>Acepta americano con signo (-150, +150), decimal con punto o coma (2.50, 2,50) y fracción (3/2)</small></div>
+  </div>
+  <p class="cv-err" id="cv_err" role="alert" hidden></p>
+  <div class="conv-box">
+    <div><label>Americano</label><output id="cv_a">—</output></div>
+    <div><label>Decimal</label><output id="cv_d">—</output></div>
+    <div><label>Fracción</label><output id="cv_f">—</output></div>
+    <div><label>Probabilidad implícita</label><output id="cv_p">—</output></div>
+    <div><label>100 pagan</label><output id="cv_r">—</output></div>
+  </div>
+</section>
+  
+  <section class="card" id="rapidas" style="margin-top:28px">
+    <h2>Calculadoras rápidas</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Cada una abre la calculadora con el tipo de apuesta y la cantidad de logros ya puestos. Guárdala en la pantalla de inicio del teléfono.</p>
+    <div class="quick" id="quick"><a href="../" ><b>Calculadora de parley</b><small>Parley de 3 logros</small></a><a href="../parley-de-2-logros/" ><b>Parley de 2 logros</b><small>El más corto</small></a><a href="../parley-de-4-logros/" ><b>Parley de 4 logros</b><small>&nbsp;</small></a><a href="../parley-de-5-logros/" ><b>Parley de 5 logros</b><small>&nbsp;</small></a><a href="../parley-de-10-logros/" ><b>Parley de 10 logros</b><small>&nbsp;</small></a><a href="../parley-de-12-logros/" ><b>Parley de 12 logros</b><small>&nbsp;</small></a><a href="../parley-de-15-logros/" ><b>Parley de 15 logros</b><small>El máximo</small></a><a href="../calculadora-parley-en-dolares/" ><b>Parley en dólares</b><small>Moneda USD</small></a><a href="../calculadora-parley-decimal/" ><b>Parley decimal</b><small>Cuota 1.85, 2.10</small></a><a href="../apuesta-directa/" ><b>Apuesta directa</b><small>Un solo logro</small></a><a href="../sistema-2-de-3/" ><b>Sistema 2 de 3</b><small>3 apuestas</small></a><a href="../round-robin/" ><b>Round robin</b><small>Sistema k de n</small></a><a href="../trixie/" ><b>Trixie</b><small>3 logros · 4 apuestas</small></a><a href="../patente/" ><b>Patente</b><small>3 logros · 7 apuestas</small></a><a href="../yankee/" ><b>Yankee</b><small>4 logros · 11 apuestas</small></a><a href="../canadiense/" ><b>Canadiense</b><small>5 logros · 26 apuestas</small></a><a href="../heinz/" ><b>Heinz</b><small>6 logros · 57 apuestas</small></a><a href="../super-heinz/" ><b>Super Heinz</b><small>7 logros · 120 apuestas</small></a><a href="../goliat/" ><b>Goliat</b><small>8 logros · 247 apuestas</small></a><a href="../convertidor-de-logros/" aria-current="page"><b>Convertidor de logros</b><small>Americano, decimal, fracción</small></a></div>
+  </section>
+</main>
+  <footer>
+  <nav aria-label="Pie de página"><a href="../">Inicio</a><a href="../#rapidas">Calculadoras rápidas</a><a href="../glosario/">Glosario</a><a href="../ayuda/">Ayuda</a><a href="../como-se-financia/">Cómo se financia</a><a href="../juego-responsable/">Juego responsable</a><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a><a href="../contacto/">Contacto</a></nav>
+  <div><span class="chip18">18+</span> Apuesta solo lo que puedes perder. Esta herramienta es informativa; el premio final depende de las reglas de cada casa. 18+</div>
+  <div>© 2026 Calculadora de Parley · versión 2.1.1 · Motor de cálculo verificado contra reglas publicadas de operadores y contra la referencia británica (188 casos en v1.0).</div>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>window.CALC_PRESET={};</script>
+<script defer src="../assets/prefs.js?v=f24cb9b4"></script>
+<script defer src="../assets/engine.js?v=1a4718e5"></script>
+
+<script defer src="../assets/converter.js?v=d906b9e1"></script>
+</body>
+</html>
